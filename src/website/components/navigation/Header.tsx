@@ -5,8 +5,10 @@ import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { site } from "../../config/site";
 import { navigation } from "../../data/navigation";
+import { withBasePath } from "../../config/deployment";
 import { subscribeScroll } from "../../hooks/useScrollProgress";
 import { ArrowRightIcon, CloseIcon, MenuIcon } from "../ui/Icons";
+import { SignInLink } from "../ui/SignInLink";
 import { MainNavigation } from "./MainNavigation";
 import { MegaMenu } from "./MegaMenu";
 import { MobileNavigation } from "./MobileNavigation";
@@ -103,7 +105,7 @@ export function Header() {
       <header className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${mobileOpen ? styles.headerMenuOpen : ""}`}>
         <div className={styles.bar}>
           <Link aria-label={`${site.name} home`} className={styles.logoBlock} href="/" onClick={closeAll}>
-            <Image alt="" aria-hidden="true" className={styles.logoMark} height={30} src="/logo/logo.svg" width={26} />
+            <Image alt="" aria-hidden="true" className={styles.logoMark} height={30} src={withBasePath("/logo/logo.svg")} width={26} />
             <span className={styles.logoText}>{site.name}</span>
           </Link>
 
@@ -142,10 +144,10 @@ export function Header() {
           </div>
 
           <div className={styles.actions}>
-            <Link className={styles.cta} href={site.cta.signIn.href} onClick={closeAll}>
+            <SignInLink align="end" className={styles.cta} onClick={closeAll}>
               {site.cta.signIn.label}
               <ArrowRightIcon size={22} />
-            </Link>
+            </SignInLink>
             <button
               aria-controls="mobile-menu"
               aria-expanded={mobileOpen}

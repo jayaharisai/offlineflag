@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { site } from "../../config/site";
 import { ArrowRightIcon } from "./Icons";
+import { SignInLink } from "./SignInLink";
 import styles from "./Buttons.module.css";
 
 type Variant = "primary" | "secondary" | "text";
@@ -28,6 +30,8 @@ function Button({ children, href, variant = "primary", arrow = false, size = "de
       ) : null}
     </>
   );
+  // Sign in goes through SignInLink, which is switched off on the static (GitHub Pages) site.
+  if (href === site.cta.signIn.href) return <SignInLink className={classes}>{content}</SignInLink>;
   return href ? (
     <Link className={classes} href={href}>
       {content}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Container, Section } from "../layout/Layout";
 import { Reveal } from "../ui/Reveal";
 import { ScrollProgress } from "../ui/ScrollProgress";
+import { withBasePath } from "../../config/deployment";
 import { ArrowRightIcon } from "../ui/Icons";
 import styles from "./ProductOverview.module.css";
 
@@ -34,7 +35,7 @@ export function ProductOverview() {
       <Container>
         <ScrollProgress className={styles.layout} measures={["through"]}>
           <Reveal className={styles.panel} variant="scale">
-            <Image alt="" aria-hidden="true" className={styles.mark} height={78} src="/logo/logo.svg" width={66} />
+            <Image alt="" aria-hidden="true" className={styles.mark} height={78} src={withBasePath("/logo/logo.svg")} width={66} />
             <h2 className={styles.title}>
               Control your <span className={styles.accent}>releases</span> in production.
             </h2>

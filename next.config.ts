@@ -47,7 +47,21 @@ const localNetworkAddresses = isDevelopment
       .map((address) => address!.address)
   : [];
 
-const nextConfig: NextConfig = {
+/**
+ * The public website on GitHub Pages is a static export (see scripts/build-pages.mjs): no server, so
+ * no headers, no image optimisation, and it lives under the repository's path (NEXT_PUBLIC_BASE_PATH).
+ */
+const isStaticSite = process.env.NEXT_PUBLIC_STATIC_SITE === "true";
+
+const staticSiteConfig: NextConfig = {
+  output: "export",
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
+  trailingSlash: true,
+  images: { unoptimized: true },
+  poweredByHeader: false,
+};
+
+const nextConfig: NextConfig = isStaticSite ? staticSiteConfig : {
   allowedDevOrigins: localNetworkAddresses,
   // A small self-contained server for Docker (see the Dockerfile).
   output: "standalone",

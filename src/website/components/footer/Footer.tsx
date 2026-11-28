@@ -2,10 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "../../config/site";
 import { footerColumns, legalLinks } from "../../data/footer";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { withBasePath } from "../../config/deployment";
 import { ArrowRightIcon } from "../ui/Icons";
 import { Reveal } from "../ui/Reveal";
 import { ScrollProgress } from "../ui/ScrollProgress";
+import { SignInLink } from "../ui/SignInLink";
 import { ScrollMarquee } from "./ScrollMarquee";
 import { NewsletterForm } from "./NewsletterForm";
 import { SocialLinks } from "./SocialLinks";
@@ -19,6 +21,22 @@ const ctaCards = [
 ] as const;
 
 const headline = "Ready to take control in production?";
+
+/** A footer link; Sign in goes through SignInLink, which is switched off on the static site. */
+function CardLink({ href, className, children, card = false }: { href: string; className: string; children: ReactNode; card?: boolean }) {
+  if (href === site.cta.signIn.href) {
+    return (
+      <SignInLink align={card ? "center" : "start"} block={card} className={className} plain={!card}>
+        {children}
+      </SignInLink>
+    );
+  }
+  return (
+    <Link className={className} href={href}>
+      {children}
+    </Link>
+  );
+}
 
 /**
  * As the footer comes up (`--enter`), its contents lag behind the page like a curtain being lifted; the
@@ -34,18 +52,18 @@ export function Footer() {
         <div className={styles.inner}>
           <div className={styles.ctaRow}>
             <Reveal variant="mask">
-              <Image alt="" aria-hidden="true" className={styles.bigMark} height={200} src="/logo/logo.svg" width={170} />
+              <Image alt="" aria-hidden="true" className={styles.bigMark} height={200} src={withBasePath("/logo/logo.svg")} width={170} />
             </Reveal>
             <Reveal as="ul" className={styles.cards} stagger variant="flip">
               {ctaCards.map((card, index) => (
                 <li key={card.href} style={{ "--i": index } as CSSProperties}>
-                  <Link className={`${styles.card} ${styles[card.tone]}`} href={card.href}>
+                  <CardLink card className={`${styles.card} ${styles[card.tone]}`} href={card.href}>
                     <span className={styles.cardArrow}>
                       <ArrowRightIcon aria-hidden="true" width={16} height={16} />
                     </span>
                     <span className={styles.cardLabel}>{card.label}</span>
                     <span aria-hidden="true" className={styles.shape} />
-                  </Link>
+                  </CardLink>
                 </li>
               ))}
             </Reveal>
@@ -67,9 +85,9 @@ export function Footer() {
                   <ul className={styles.list}>
                     {column.links.map((link) => (
                       <li key={link.href}>
-                        <Link className={styles.link} href={link.href}>
+                        <CardLink className={styles.link} href={link.href}>
                           {link.label}
-                        </Link>
+                        </CardLink>
                       </li>
                     ))}
                   </ul>

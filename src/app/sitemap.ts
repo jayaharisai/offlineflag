@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/website/config/site";
+
+// Built once at build time, so it also works on the static GitHub Pages copy.
+export const dynamic = "force-static";
 import { contentPages, resources, resourceTypes, type ResourceType } from "@/website/data/content";
 import { productPages } from "@/website/data/features";
 import { solutions } from "@/website/data/solutions";
