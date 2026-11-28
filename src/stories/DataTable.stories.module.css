@@ -1,0 +1,212 @@
+.environmentCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.environmentData {
+  display: grid;
+  gap: 8px;
+}
+
+.environmentDataHeader {
+  display: flex;
+  width: 199px;
+  max-width: 100%;
+  min-height: 18px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.statusOn,
+.statusOff {
+  box-sizing: border-box;
+  display: inline-flex;
+  width: 25px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+}
+
+.statusOn {
+  background-color: #9bf995;
+}
+
+.statusOff {
+  background-color: #e6ecf2;
+}
+
+.progressTrack {
+  width: 199px;
+  max-width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: #e6ecf2;
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: #0370ff;
+  transition: width 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressFill {
+    transition: none;
+  }
+}
+
+.nameCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.flagTable :global([data-column="name"]) {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: #ffffff;
+}
+
+.flagTable thead :global([data-column="name"]) {
+  z-index: 2;
+  background-color: #eaf2ff;
+}
+
+.metadataTags {
+  display: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  animation: metadataAppear 220ms ease-out both;
+}
+
+.collapseKey .keyMetadata,
+.collapseMaintainer .maintainerMetadata {
+  display: flex;
+}
+
+.metadataTag {
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid #e6ecf2;
+  border-radius: 50px;
+  background-color: #f7f9fc;
+}
+
+@keyframes metadataAppear {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.environmentDot {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  border-radius: 50%;
+}
+
+.addButton {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.addButton:focus-visible {
+  outline: 2px solid #0370ff;
+  outline-offset: 2px;
+}
+
+.environmentPicker {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.environmentOptions {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 6px);
+  right: 0;
+  display: grid;
+  min-width: 170px;
+  padding: 4px;
+  border: 1px solid #e6ecf2;
+  border-radius: 5px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+}
+
+.environmentOption {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.environmentOption:hover {
+  background: #f5f8fc;
+}
+
+.environmentOption:focus-visible {
+  outline: 2px solid #0370ff;
+  outline-offset: -2px;
+}
+
+@media (max-width: 760px) {
+  .flagTable :global([data-column="maintainer"]) {
+    display: none;
+  }
+
+  .maintainerMetadata {
+    display: flex;
+  }
+
+  .flagTable :global([data-column="name"]) {
+    width: 65vw !important;
+    min-width: 240px;
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .flagTable :global([data-column="key"]) {
+    display: none;
+  }
+
+  .keyMetadata {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metadataTags {
+    animation: none;
+  }
+}

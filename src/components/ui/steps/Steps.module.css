@@ -1,0 +1,109 @@
+.steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+/* The line that joins one number to the next. */
+.step:not(:last-child)::before {
+  position: absolute;
+  top: 2.5rem;
+  bottom: 0.25rem;
+  left: calc(1.125rem - 0.5px);
+  width: 1px;
+  background: var(--of-border);
+  content: "";
+}
+
+.marker {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid var(--of-border-strong);
+  border-radius: 50%;
+  background: var(--of-surface);
+  color: var(--of-text-3);
+  transition:
+    background-color 260ms var(--of-ease),
+    border-color 260ms var(--of-ease),
+    color 260ms var(--of-ease);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.active .marker {
+  border-color: var(--of-lime);
+  background: var(--of-lime);
+  color: var(--of-ink);
+  box-shadow: 0 0 0 4px var(--of-lime-soft);
+}
+
+.done .marker {
+  border-color: var(--of-ink);
+  background: var(--of-ink);
+  color: var(--of-lime);
+}
+
+.content {
+  min-width: 0;
+}
+
+.title {
+  display: flex;
+  min-height: 2.25rem;
+  align-items: center;
+  margin: 0;
+}
+
+/* Later steps are dimmed until it is their turn. */
+.locked .title {
+  color: var(--of-text-3);
+  opacity: 0.7;
+}
+
+.titleButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.titleButton:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.titleButton:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--of-blue);
+  outline-offset: 2px;
+}
+
+.body {
+  display: grid;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.summary {
+  padding-top: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker {
+    transition: none;
+  }
+}

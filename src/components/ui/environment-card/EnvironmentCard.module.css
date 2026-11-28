@@ -1,0 +1,44 @@
+.card {
+  box-sizing: border-box;
+  display: flex;
+  width: 250px;
+  max-width: 100%;
+  height: 40px;
+  flex: 0 0 250px;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--of-radius);
+  color: var(--of-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.active {
+  border-color: var(--environment-color);
+  background: var(--of-surface);
+}
+
+.inactive {
+  background: var(--of-sunken);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--of-blue);
+  outline-offset: 2px;
+}
+
+.dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  flex: 0 0 0.625rem;
+  border-radius: 50%;
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

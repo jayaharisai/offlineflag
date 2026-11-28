@@ -1,0 +1,44 @@
+.block {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  /* Dark like the website's code samples; the block carries the `of-dark` class, so its Copy
+     button and text follow the dark tokens. */
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius-lg);
+  background: var(--of-page);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.375rem 0.5rem 0.375rem 0.875rem;
+  border-bottom: 1px solid var(--of-border);
+  background: var(--of-surface);
+}
+
+/* A smaller outline button so the header stays slim. */
+.copy.copy {
+  height: 1.875rem;
+  padding: 0 0.75rem;
+}
+
+.pre {
+  margin: 0;
+  padding: 0.875rem;
+  overflow-x: auto;
+  color: var(--of-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.pre:focus-visible {
+  outline: 2px solid var(--of-lime);
+  outline-offset: -2px;
+}

@@ -1,0 +1,18 @@
+.page {
+  display: grid;
+  max-width: 64rem;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+.header {
+  display: grid;
+  gap: 0.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--of-border);
+}
+
+.header h1,
+.intro {
+  margin: 0;
+}

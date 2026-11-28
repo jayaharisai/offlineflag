@@ -1,0 +1,11 @@
+/* Doubled selector so these win over PrimaryButton's lime fill regardless of CSS order. */
+.button.button {
+  border: 1px solid var(--of-border-strong);
+  background-color: var(--of-surface);
+  color: var(--of-text);
+}
+
+.button.button:hover:not(:disabled) {
+  border-color: var(--of-text);
+  background-color: var(--of-sunken);
+}

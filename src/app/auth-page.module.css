@@ -1,0 +1,88 @@
+.page {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  grid-template-columns: minmax(30rem, 36.1fr) minmax(0, 63.9fr);
+}
+
+.formPanel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem clamp(1.75rem, 5vw, 6rem);
+  background: var(--of-surface);
+}
+
+.content {
+  display: grid;
+  width: min(100%, 21.875rem);
+  gap: 2.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.625rem;
+}
+
+.brand img {
+  display: block;
+  width: 3.125rem;
+  height: 3.6875rem;
+  object-fit: contain;
+}
+
+.intro {
+  display: grid;
+  gap: 0.625rem;
+  text-align: center;
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 0.625rem;
+}
+
+.fields {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.options a {
+  text-decoration: none;
+}
+
+.submit {
+  margin-top: 0.625rem;
+}
+
+/* The right half (AuthShowcase): hidden at 1200px and below, where the form is centred alone. */
+.visualPanel {
+  display: grid;
+  min-height: 100%;
+}
+
+@media (max-width: 1200px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .formPanel {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .visualPanel {
+    display: none;
+  }
+}

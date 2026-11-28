@@ -1,0 +1,41 @@
+.form {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--w-border-subtle);
+  border-radius: 14px;
+  background: var(--w-surface);
+}
+
+.row {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.status {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.ok {
+  color: var(--w-accent);
+}
+
+.bad {
+  color: #ff9d9d;
+}
+
+@media (max-width: 639px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

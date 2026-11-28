@@ -1,0 +1,78 @@
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.header th {
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--of-border);
+  background-color: var(--of-sunken);
+  color: var(--of-text-2);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.header th:first-child {
+  border-top-left-radius: var(--of-radius);
+}
+
+.header th:last-child {
+  border-top-right-radius: var(--of-radius);
+}
+
+.header th[data-column^="environment-"] {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.headerContent {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.headerContent > :last-child:not(:first-child) {
+  margin-left: auto;
+}
+
+.table td {
+  padding: 12px;
+  border: 0;
+  border-bottom: 1px solid var(--of-border);
+  background: var(--of-surface);
+  vertical-align: top;
+  transition: background-color 160ms var(--of-ease);
+}
+
+/* A quiet highlight on the row under the pointer. */
+.table tbody tr:hover td:not(.emptyCell) {
+  background: var(--of-page);
+}
+
+.table td[data-column^="environment-"] {
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+.table td.emptyCell {
+  padding: 32px 12px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table td {
+    transition: none;
+  }
+}

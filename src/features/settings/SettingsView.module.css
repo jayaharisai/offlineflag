@@ -1,0 +1,26 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.heading {
+  display: flex;
+  min-width: 0;
+  /* Matches the 2.5rem dropdown control so the heading height never changes between tabs. */
+  min-height: 2.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.separator {
+  color: var(--of-text-2);
+}
+
+.profile {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}

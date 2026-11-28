@@ -1,0 +1,88 @@
+/* The popover element only positions the toast; it is promoted to the top layer when shown. */
+.viewport {
+  position: fixed;
+  inset: auto;
+  bottom: 50px;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.toast {
+  box-sizing: border-box;
+  display: flex;
+  min-width: 200px;
+  max-width: min(420px, calc(100vw - 32px));
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: var(--of-radius-lg);
+  background: var(--of-ink);
+  box-shadow: var(--of-shadow-lg);
+}
+
+.toast .message {
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+}
+
+.errorDot {
+  background: #f04438;
+}
+
+.successDot {
+  background: var(--of-lime);
+}
+
+.entering {
+  animation: toastIn 260ms var(--of-ease) both;
+}
+
+.leaving {
+  animation: toastOut 260ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@keyframes toastOut {
+  to {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entering {
+    animation: toastFade 150ms ease both;
+  }
+
+  .leaving {
+    animation: toastFade 150ms ease reverse both;
+  }
+
+  @keyframes toastFade {
+    from {
+      opacity: 0;
+    }
+  }
+}

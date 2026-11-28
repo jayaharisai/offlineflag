@@ -1,0 +1,67 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.3125rem;
+}
+
+.label {
+  align-self: flex-start;
+}
+
+.textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100px;
+  height: 100px;
+  padding: 0.5rem 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius);
+  background-color: var(--of-surface);
+  resize: none;
+  transition:
+    color 180ms ease,
+    font-size 180ms ease,
+    border-color 180ms var(--of-ease),
+    box-shadow 180ms var(--of-ease);
+}
+
+.textarea:hover:not(:disabled) {
+  border-color: var(--of-border-strong);
+}
+
+.textarea:focus {
+  border-color: var(--of-blue);
+  box-shadow: var(--of-focus);
+}
+
+.textarea:placeholder-shown {
+  color: var(--of-text-3);
+  font-size: 0.75rem;
+}
+
+.textarea:not(:placeholder-shown) {
+  color: var(--of-text);
+  font-size: 0.875rem;
+}
+
+.textarea::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+.textarea:focus-visible {
+  outline: none;
+}
+
+.textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textarea {
+    transition: none;
+  }
+}

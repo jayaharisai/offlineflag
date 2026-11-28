@@ -1,0 +1,37 @@
+.editor {
+  display: grid;
+  width: 100%;
+  justify-items: start;
+  gap: 12px;
+}
+
+.editor p {
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+
+.row > :first-child {
+  grid-column: 1;
+}
+
+.remove {
+  width: 40px;
+  height: 40px;
+  grid-column: 2;
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius);
+  background: var(--of-surface);
+  color: var(--of-text-2);
+  cursor: pointer;
+}
+
+.remove:hover {
+  background: var(--of-sunken);
+}

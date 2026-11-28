@@ -1,0 +1,75 @@
+.picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.addButton {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.addButton:focus-visible {
+  outline: 2px solid var(--of-blue);
+  outline-offset: 2px;
+}
+
+.menu {
+  /* Top, right and max height are set from the button's position in the component. */
+  position: fixed;
+  z-index: 20;
+  display: grid;
+  min-width: 170px;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius);
+  background: var(--of-surface);
+  box-shadow: var(--of-shadow);
+}
+
+.option {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: var(--of-sunken);
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--of-blue);
+  outline-offset: -2px;
+}
+
+.dot {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  border-radius: 50%;
+}
+
+.empty {
+  margin: 0;
+  padding: 8px;
+}
+
+.emptyLink {
+  color: var(--of-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

@@ -1,0 +1,25 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.monitoringPlaceholder {
+  box-sizing: border-box;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  width: 250px;
+  flex: 0 0 250px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius);
+  background: var(--of-surface);
+}
+
+.monitoringPlaceholder p {
+  margin: 0;
+}

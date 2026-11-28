@@ -1,0 +1,24 @@
+.controls {
+  display: grid;
+  gap: 20px;
+}
+
+.section {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.section h3,
+.text {
+  margin: 0;
+}
+
+.formSection {
+  display: grid;
+  gap: 14px;
+}
+
+.formSection h3 {
+  margin: 0;
+}

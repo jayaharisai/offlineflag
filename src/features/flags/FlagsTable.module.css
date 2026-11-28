@@ -1,0 +1,308 @@
+.environmentData {
+  position: relative;
+  display: grid;
+  gap: 8px;
+}
+
+.environmentDataHeader {
+  display: flex;
+  width: 199px;
+  max-width: 100%;
+  min-height: 18px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.statusOn,
+.statusOff {
+  box-sizing: border-box;
+  display: inline-flex;
+  width: 25px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--of-radius);
+}
+
+.statusOn {
+  background-color: var(--of-lime);
+}
+
+.statusOff {
+  background-color: var(--of-border);
+}
+
+.progressTrack {
+  width: 199px;
+  max-width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--of-border);
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--of-blue);
+  transition: width 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressFill {
+    transition: none;
+  }
+}
+
+.nameCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.flagNameLink {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.flagNameLink:hover .flagName {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.flagNameLink:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--of-blue);
+  outline-offset: 2px;
+}
+
+/* The table sits on a white card like the settings tables (this is DataTable's scrolling wrapper,
+   which already clips its content, so the corners stay round while it scrolls sideways). */
+.flagTable {
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius-lg);
+  background: var(--of-surface);
+  box-shadow: var(--of-shadow);
+}
+
+.flagTable :global([data-column="name"]) {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: var(--of-surface);
+}
+
+.flagTable :global(table) {
+  width: max-content;
+  min-width: 100%;
+  table-layout: fixed;
+}
+
+.flagTable thead :global([data-column="name"]) {
+  z-index: 2;
+  background-color: var(--of-sunken);
+}
+
+.metadataTags {
+  display: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  animation: metadataAppear 220ms ease-out both;
+}
+
+.collapseKey .keyMetadata,
+.collapseMaintainer .maintainerMetadata {
+  display: flex;
+}
+
+.metadataTag {
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid var(--of-border);
+  border-radius: 50px;
+  background-color: var(--of-sunken);
+}
+
+@keyframes metadataAppear {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.environmentDot {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  border-radius: 50%;
+}
+
+.environmentHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.environmentDragHandle {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.environmentDragHandle:active {
+  cursor: grabbing;
+}
+
+.isDragging {
+  opacity: 0.55;
+}
+
+.environmentDragHandle:focus-visible {
+  outline: 2px solid var(--of-blue);
+  outline-offset: 1px;
+}
+
+.dragHandleIcon {
+  flex: 0 0 auto;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.flagTable thead :global(th[data-column^="environment-"]:hover) .dragHandleIcon,
+.environmentDragHandle:focus-visible .dragHandleIcon {
+  opacity: 1;
+}
+
+.removeEnvironment {
+  display: grid;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+}
+
+.flagTable thead :global(th[data-column^="environment-"]:hover) .removeEnvironment,
+.removeEnvironment:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.removeEnvironment:focus-visible {
+  outline: 2px solid var(--of-blue);
+  outline-offset: 1px;
+}
+
+.flagTable :global(th[data-column^="environment-"]),
+.flagTable :global(td[data-column^="environment-"]) {
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease;
+}
+
+.flagTable :global(th).dropBefore,
+.flagTable :global(td).dropBefore {
+  background-color: var(--of-sunken);
+  box-shadow: inset 3px 0 0 var(--of-blue);
+}
+
+.flagTable :global(th).dropAfter,
+.flagTable :global(td).dropAfter {
+  background-color: var(--of-sunken);
+  box-shadow: inset -3px 0 0 var(--of-blue);
+}
+
+.flagTable :global(th).draggingColumn,
+.flagTable :global(td).draggingColumn {
+  opacity: 0.45;
+}
+
+.removeEnvironment:hover {
+  background-color: #fce8e8;
+}
+
+@media (max-width: 760px) {
+  .flagTable :global([data-column="maintainer"]) {
+    display: none;
+  }
+
+  .maintainerMetadata {
+    display: flex;
+  }
+
+  .flagTable :global([data-column="name"]) {
+    width: 65vw !important;
+    min-width: 240px;
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .flagTable :global([data-column="key"]) {
+    display: none;
+  }
+
+  .keyMetadata {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metadataTags {
+    animation: none;
+  }
+
+  .flagTable :global(th[data-column^="environment-"]),
+  .flagTable :global(td[data-column^="environment-"]),
+  .dragHandleIcon {
+    transition: none;
+  }
+
+}
+
+/* The checkbox sits at the top of the cell, level with the flag name. */
+.selectCell {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.checkbox {
+  flex: 0 0 auto;
+  margin: 0.15rem 0 0;
+  cursor: pointer;
+}
+
+/* The last row needs no divider; the table's own edge ends it. */
+.flagTable :global(tbody tr:last-child td) {
+  border-bottom: 0;
+}

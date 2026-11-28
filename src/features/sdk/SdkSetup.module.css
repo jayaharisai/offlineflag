@@ -1,0 +1,128 @@
+.setup {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius);
+  background: var(--of-surface);
+}
+
+.banner p {
+  margin: 0;
+}
+
+.bannerText {
+  margin-top: 0.25rem;
+}
+
+.dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  flex: 0 0 0.625rem;
+  margin-top: 0.4rem;
+  border-radius: 50%;
+}
+
+.waiting {
+  background: #f79009;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.connected {
+  background: #12b76a;
+}
+
+.nokey {
+  background: #98a2b3;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.75rem;
+}
+
+.card {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius);
+  background: var(--of-surface);
+  cursor: pointer;
+  text-align: left;
+}
+
+.card:hover:not(.selected) {
+  background: var(--of-sunken);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--of-blue);
+  outline-offset: 2px;
+}
+
+.selected {
+  border-color: var(--of-blue);
+  box-shadow: inset 0 0 0 1px var(--of-blue);
+}
+
+.badge {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  place-items: center;
+  border-radius: var(--of-radius);
+  color: var(--of-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.back {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--of-text);
+  cursor: pointer;
+}
+
+.back:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--of-blue);
+  outline-offset: 2px;
+}
+
+.note {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--of-blue);
+  border-radius: 0 5px 5px 0;
+  background: var(--of-sunken);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waiting {
+    animation: none;
+  }
+}

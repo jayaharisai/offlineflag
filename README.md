@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Offlineflag
 
-## Getting Started
+Offlineflag is an open-source feature flag dashboard built with Next.js, TypeScript, and pnpm. The current UI includes a sign-in page, a dashboard shell, feature flags, SDK setup, and reusable Storybook components.
 
-First, run the development server:
+## Getting started
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```sh
+pnpm install
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `.env.local` and set the super admin sign-in:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `OFFLINEFLAG_TEMP_ADMIN_EMAIL` and `OFFLINEFLAG_TEMP_ADMIN_PASSWORD`: the email and password you will sign in with.
+- `OFFLINEFLAG_TEMP_ADMIN_SESSION_SECRET`: a long random value, for example from `openssl rand -hex 32`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then start the server and sign in:
 
-## Learn More
+```sh
+pnpm dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open `http://localhost:3000`; it redirects to `/signin`. Sign in with the email and password you put in `.env.local` and you land on the dashboard. There is no sign-up page: the super admin is the only user for now.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This temporary sign-in is for development only (`pnpm dev`); it is disabled in production builds. `.env.local` is ignored by git, so use private values and never commit it. See [collaboration/security.md](collaboration/security.md) for current protections and limitations.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```text
+src/
+  app/                 Routes, layouts, server actions, and global styles
+  components/ui/       Shared reusable UI components
+  features/            Feature-specific UI, data, and logic
+  hooks/               Shared React hooks
+  lib/                 Shared utilities and security helpers
+  stories/             Storybook stories
+  types/               Shared TypeScript types
+.storybook/            Storybook configuration
+public/                Static icons, images, and logos
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Keep feature-specific code in `src/features/<feature>/`; promote components to `src/components/ui` when they are shared. Read [AGENTS.md](AGENTS.md) before contributing for implementation, design, and security conventions.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Checks and Storybook
+
+```sh
+pnpm lint
+pnpm build
+pnpm storybook
+pnpm build-storybook
+```
+
+Storybook stories live in `src/stories`. The current app uses demonstration data; authentication, account storage, and flag persistence are not connected to production services.

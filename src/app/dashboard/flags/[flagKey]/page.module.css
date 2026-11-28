@@ -1,0 +1,62 @@
+.layout {
+  display: flex;
+  align-items: stretch;
+  gap: 2rem;
+}
+
+.layout > .page {
+  min-width: 0;
+  flex: 1;
+}
+
+/* Cancel the dashboard content padding so the bar reaches the right, top and bottom edges. */
+.sideBar {
+  display: flex;
+  margin: -2rem -2rem -2rem 0;
+}
+
+.page {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+.breadcrumb {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.flagsLink {
+  flex: 0 0 auto;
+  color: var(--of-text-2);
+  text-decoration: none;
+}
+
+.flagsLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.flagsLink:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--of-blue);
+  outline-offset: 3px;
+}
+
+.flagsLink span,
+.separator {
+  color: var(--of-text-2);
+}
+
+.breadcrumb h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .breadcrumb {
+    flex-wrap: wrap;
+  }
+}

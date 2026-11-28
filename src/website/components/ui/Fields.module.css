@@ -1,0 +1,43 @@
+.field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.label {
+  color: var(--w-text-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.control {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--w-border);
+  border-radius: 6px;
+  background: var(--w-surface);
+  color: var(--w-text);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.control::placeholder {
+  color: var(--w-text-3);
+}
+
+.control:focus-visible {
+  border-color: var(--w-accent);
+  outline: 2px solid var(--w-accent);
+  outline-offset: 0;
+}
+
+textarea.control {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.error {
+  margin: 0;
+  color: #ff9d9d;
+  font-size: 0.875rem;
+}

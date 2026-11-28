@@ -1,0 +1,389 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding-top: 4rem;
+  background: linear-gradient(160deg, #b9f45a 0%, #cdf86a 40%, #eaf9a0 100%);
+  color: #1a1a1a;
+}
+
+/* The curtain: everything inside starts higher and settles as the footer comes fully into view, so it
+   seems to sit still while the page above slides away. `--enter` rests at 1 (no offset). */
+.curtain {
+  transform: translate3d(0, calc((1 - var(--enter, 1)) * -10rem), 0);
+}
+
+:where(.footer) a {
+  color: inherit;
+}
+
+/* The headline runs along the top and drifts slowly sideways. */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marqueeTrack {
+  display: inline-flex;
+  animation: drift 40s linear infinite;
+  font-size: clamp(4rem, 11vw, 10rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+/* ScrollMarquee moves the track itself (with the scroll) once it is running. */
+.marqueeTrack[data-driven="true"] {
+  animation: none;
+}
+
+.marqueeTrack span {
+  padding-right: 0.6em;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.inner {
+  width: min(100% - 2rem, 90rem);
+  margin-inline: auto;
+  padding-bottom: 2rem;
+}
+
+.ctaRow {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 4fr);
+  align-items: center;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.bigMark {
+  width: clamp(5rem, 9vw, 8.5rem);
+  height: auto;
+  filter: brightness(0);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: block;
+  height: 13rem;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #151515;
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 260ms var(--w-ease);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.cardLabel {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.cardArrow {
+  position: absolute;
+  top: 0.875rem;
+  left: 0.875rem;
+  z-index: 1;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 8px;
+  color: #151515;
+  transition: transform 260ms var(--w-ease);
+}
+
+@media (hover: hover) {
+  .card:hover .cardArrow {
+    transform: translateX(4px);
+  }
+}
+
+.shape {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 58%;
+  transition: transform 420ms var(--w-ease);
+}
+
+@media (hover: hover) {
+  .card:hover .shape {
+    transform: scale(1.06);
+  }
+}
+
+.lime .cardArrow { background: #d4ff2e; }
+.lime .shape {
+  background: #c9f35a;
+  clip-path: polygon(0 0, 55% 100%, 58% 0, 100% 40%, 100% 100%, 0 100%);
+  background-image: linear-gradient(#151515, #151515);
+  background-blend-mode: normal;
+}
+.lime .shape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #c9f35a;
+  clip-path: polygon(0 0, 52% 90%, 56% 10%, 100% 40%, 100% 100%, 0 100%);
+}
+
+.purple .cardArrow { background: #2878f5; }
+.purple .shape {
+  background: linear-gradient(135deg, #0370ff, #2878f5);
+  border-radius: 60% 60% 0 0 / 100% 100% 0 0;
+  height: 62%;
+}
+
+.orange .cardArrow { background: #d4ff2e; }
+.orange .shape {
+  background: linear-gradient(120deg, #d4ff2e, #2878f5 60%, #2878f5);
+  clip-path: ellipse(85% 75% at 5% 100%);
+  height: 70%;
+}
+
+.blue .cardArrow { background: #8cc2ff; }
+.blue .shape {
+  background: #8cc2ff;
+  clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
+  height: 55%;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  gap: 3rem;
+  margin-top: 3rem;
+  padding-top: 1rem;
+}
+
+.brandTitle {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.blurb {
+  max-width: 26rem;
+  margin: 1.25rem 0 2rem;
+  color: #3c4a22;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.newsletter {
+  max-width: 30rem;
+}
+
+.newsletterRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 14px;
+  background: #151515;
+}
+
+.emailInput {
+  min-width: 0;
+  flex: 1;
+  padding: 0.75rem 0.875rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 1.0625rem;
+}
+
+.emailInput::placeholder {
+  color: #9a9a9a;
+}
+
+.emailInput:focus-visible {
+  outline: 2px solid #d4ff2e;
+  outline-offset: 2px;
+}
+
+.submit {
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 10px;
+  background: #d4ff2e;
+  color: #151515;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition: background-color 200ms var(--w-ease);
+}
+
+@media (hover: hover) {
+  .submit:hover:not(:disabled) {
+    background: #e4ff75;
+  }
+}
+
+.submit:disabled {
+  opacity: 0.6;
+}
+
+.submit:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.status {
+  min-height: 1.5rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.ok { color: #2c5a0b; }
+.bad { color: #8a1c1c; }
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+}
+
+.heading {
+  margin: 0 0 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.list {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  color: #3c4a22;
+  text-decoration: none;
+  transition: color 160ms var(--w-ease);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: #000000;
+    text-decoration: underline;
+  }
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(21, 21, 21, 0.2);
+  color: #3c4a22;
+  font-size: 0.9375rem;
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.legal a {
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .legal a:hover {
+    color: #000000;
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 1100px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ctaRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    height: 10rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    animation: none;
+  }
+
+  .card,
+  .cardArrow,
+  .shape {
+    transition: none;
+  }
+}

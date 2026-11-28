@@ -1,0 +1,530 @@
+/* The marketing website's look (dark, lime and the logo blues), local to this panel. */
+.panel {
+  --bg: #0c0c0c;
+  --surface: #191919;
+  --line: rgb(255 255 255 / 12%);
+  --text-2: #b5b5b5;
+  --text-3: #8d8f92;
+  --lime: #d4ff2e;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  display: grid;
+  min-height: 100%;
+  overflow: hidden;
+  gap: 2rem;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: clamp(2rem, 3.5vw, 4.5rem);
+  background: var(--bg);
+  color: #ffffff;
+  isolation: isolate;
+}
+
+/* A lime and blue glow from the top, as behind the website's hero headline. */
+.panel::before {
+  position: absolute;
+  top: -18rem;
+  left: 50%;
+  z-index: -1;
+  width: 64rem;
+  height: 40rem;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(212 255 46 / 15%), rgb(90 162 255 / 9%) 55%, transparent 76%);
+  content: "";
+}
+
+/* The faint grid, fading out toward the bottom. */
+.panel::after {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(90deg, rgb(255 255 255 / 4.5%) 1px, transparent 1px),
+    linear-gradient(rgb(255 255 255 / 4.5%) 1px, transparent 1px);
+  background-position: center top;
+  background-size: 5.5rem 5.5rem;
+  content: "";
+  mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 95%);
+}
+
+/* ---- top row ---- */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 200ms var(--ease);
+}
+
+.back span {
+  transition: transform 200ms var(--ease);
+}
+
+.back:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .back:hover {
+    color: #ffffff;
+  }
+
+  .back:hover span {
+    transform: translateX(4px);
+  }
+}
+
+/* ---- the product scene ---- */
+.scene {
+  display: grid;
+  min-height: 0;
+  place-items: center;
+}
+
+.sceneInner {
+  position: relative;
+  width: min(100%, 34rem);
+  padding: 3rem 0;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgb(25 25 25 / 86%);
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 80%);
+  backdrop-filter: blur(10px);
+  animation: card-in 800ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 120ms + 100ms);
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+  padding: 1.75rem;
+  border-color: rgb(212 255 46 / 28%);
+}
+
+.headRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.flagName {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.25rem;
+}
+
+.chip {
+  padding: 0.25rem 0.625rem;
+  border-radius: 6px;
+  background: rgb(212 255 46 / 14%);
+  color: var(--lime);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+}
+
+/* A switch in the "on" position. */
+.toggle {
+  position: relative;
+  width: 2.75rem;
+  height: 1.5rem;
+  margin-left: auto;
+  border-radius: 999px;
+  background: var(--lime);
+}
+
+.toggle::after {
+  position: absolute;
+  top: 0.1875rem;
+  right: 0.1875rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: #0c0c0c;
+  content: "";
+}
+
+.label {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 0.875rem;
+}
+
+.bigRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.big {
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.bigNote {
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+
+.slider {
+  position: relative;
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 10%);
+}
+
+.sliderFill {
+  position: absolute;
+  inset: 0 75% 0 0;
+  border-radius: inherit;
+  background: var(--lime);
+  animation: grow 1200ms var(--ease) 500ms both;
+  transform-origin: left center;
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  left: 25%;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 3px solid var(--lime);
+  border-radius: 50%;
+  background: #0c0c0c;
+  transform: translate(-50%, -50%);
+  animation: knob 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 1300ms both;
+}
+
+.envs {
+  display: grid;
+  gap: 0.875rem;
+  margin: 0.5rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.env {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.envLabel {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+}
+
+.hot {
+  color: var(--lime);
+}
+
+.track {
+  display: block;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 8%);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2878f5, #8cc2ff);
+  animation: grow 1400ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 140ms + 600ms);
+  transform-origin: left center;
+}
+
+.fillHot {
+  background: var(--lime);
+}
+
+/* Floating cards around the main one. */
+.audit,
+.live {
+  position: absolute;
+  z-index: 2;
+}
+
+.audit {
+  bottom: 0.5rem;
+  left: -14%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.125rem;
+}
+
+.avatar {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5aa2ff, #2878f5);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.auditText {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.auditTitle {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.auditMeta {
+  color: var(--text-3);
+  font-size: 0.75rem;
+}
+
+/* Above the main card's top-right corner, clear of its on switch. */
+.live {
+  top: -4rem;
+  right: -12%;
+  display: grid;
+  width: 10.5rem;
+  gap: 0.375rem;
+  padding: 1rem 1.125rem;
+}
+
+.liveValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.spark {
+  display: flex;
+  height: 2rem;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.spark span {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, #8cc2ff, #2878f5);
+  animation: rise-bar 900ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 800ms);
+  transform-origin: bottom;
+}
+
+/* The two floating cards drift gently once they are in. */
+.audit {
+  animation:
+    card-in 800ms var(--ease) both,
+    bob 7s ease-in-out 1.4s infinite;
+  animation-delay: 340ms, 1.4s;
+}
+
+.live {
+  animation:
+    card-in 800ms var(--ease) both,
+    bob 8s ease-in-out 1.8s infinite reverse;
+  animation-delay: 460ms, 1.8s;
+}
+
+/* Icon tiles in the website's accent gradients. */
+.tile {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border-radius: 14px;
+  box-shadow: 0 16px 40px -12px rgb(0 0 0 / 70%);
+  animation: tile-in 900ms var(--ease) both;
+}
+
+.tileLime {
+  top: 18%;
+  left: -7%;
+  background: linear-gradient(135deg, #d4ff2e, #2878f5);
+  transform: rotate(-8deg);
+  animation-delay: 700ms;
+}
+
+/* Outside the main card's right edge, clear of the percentages. */
+.tileBlue {
+  right: -12%;
+  bottom: 30%;
+  background: linear-gradient(135deg, #8cc2ff, #2878f5);
+  transform: rotate(10deg);
+  animation-delay: 850ms;
+}
+
+/* ---- headline and points ---- */
+.copy {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(2.5rem, 3.6vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+/* The website's lime → white → blue gradient for key words. */
+.gradient {
+  background: linear-gradient(100deg, #d4ff2e 0%, #ffffff 55%, #8cc2ff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  list-style: none;
+}
+
+.points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.points svg {
+  color: var(--lime);
+}
+
+/* ---- motion ---- */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+}
+
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotate(0deg) scale(0.6);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* The knob pops in once the fill has reached it. */
+@keyframes knob {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+}
+
+@keyframes rise-bar {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Shorter screens: a tighter panel so everything fits on one screen without scrolling. */
+@media (max-height: 820px) {
+  .panel {
+    gap: 1.25rem;
+    padding-block: 2rem;
+  }
+
+  .sceneInner {
+    width: min(100%, 30rem);
+    padding: 2.5rem 0 3rem;
+  }
+
+  .main {
+    gap: 0.75rem;
+    padding: 1.375rem;
+  }
+
+  .big {
+    font-size: 2.75rem;
+  }
+
+  .copy {
+    gap: 1.25rem;
+  }
+
+  .headline {
+    font-size: clamp(2.25rem, 3.2vw, 3.25rem);
+  }
+}
+
+/* Very short screens: the environment bars give way so the headline still fits. */
+@media (max-height: 760px) {
+  .envs {
+    display: none;
+  }
+
+  .audit {
+    bottom: -0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .audit,
+  .live,
+  .tile,
+  .sliderFill,
+  .knob,
+  .fill,
+  .spark span {
+    animation: none;
+  }
+
+  .back,
+  .back span {
+    transition: none;
+  }
+}

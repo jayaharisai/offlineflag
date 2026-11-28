@@ -1,0 +1,62 @@
+.trigger {
+  position: relative;
+  display: inline-flex;
+}
+
+/* A disabled child must not swallow the hover that opens the bubble. */
+.target {
+  display: inline-flex;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  top: calc(100% + 8px);
+  z-index: 10;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 32px));
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--of-ink);
+  box-shadow: var(--of-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms var(--of-ease),
+    visibility 0s linear 160ms;
+  visibility: hidden;
+}
+
+.bubble .message {
+  color: #ffffff;
+}
+
+.start {
+  left: 0;
+}
+
+.center {
+  left: 50%;
+  translate: -50% 0;
+}
+
+.end {
+  right: 0;
+}
+
+.trigger:hover .bubble,
+.trigger:focus-visible .bubble {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0s;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    transform: none;
+    transition: none;
+  }
+}

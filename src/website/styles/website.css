@@ -1,0 +1,122 @@
+/*
+ * Design tokens and shared rules for the marketing website only. Everything is scoped to `.website`,
+ * so the dashboard keeps its own light design. Components read these variables from their CSS modules.
+ */
+.website {
+  --w-bg: #0c0c0c;
+  --w-bg-alt: #191919;
+  --w-surface: #222222;
+  --w-surface-raised: #2e2e2e;
+  --w-accent: #d4ff2e;
+  --w-accent-hover: #e3ff72;
+  --w-accent-ink: #0c0c0c;
+  --w-text: #ffffff;
+  --w-text-2: #b5b5b5;
+  --w-text-3: #939598;
+  --w-border: #414141;
+  --w-line: rgb(255 255 255 / 15%);
+  --w-border-subtle: rgb(255 255 255 / 12%);
+  --w-gradient: linear-gradient(100deg, #d4ff2e 0%, #ffffff 55%, #8cc2ff 100%);
+  --w-container: 1320px;
+  --w-pad: 64px;
+  --w-section: 112px;
+  --w-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  min-height: 100vh;
+  background: var(--w-bg);
+  color: var(--w-text);
+  -webkit-font-smoothing: antialiased;
+  /* Phones: no grey flash on links and buttons when a finger lands on them (also when it starts a
+     scroll), and no double-tap-zoom wait, so a tap acts at once. Hover styles are kept to
+     `@media (hover: hover)` for the same reason: on touch they would stick after a tap. */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  /* Nothing moving or tilting may ever widen the page sideways (phones would zoom out to fit it).
+     `clip`, unlike `hidden`, keeps the sticky header working. */
+  overflow-x: clip;
+}
+
+@media (max-width: 1023px) {
+  .website {
+    --w-pad: 32px;
+    --w-section: 88px;
+  }
+}
+
+@media (max-width: 767px) {
+  .website {
+    --w-pad: 20px;
+    --w-section: 64px;
+  }
+}
+
+/* The page behind the website must be dark too, so overscrolling never flashes white. */
+body:has(.website) {
+  background: #0c0c0c;
+}
+
+/* :where() keeps this rule weak, so a button or link component can set its own colour. */
+:where(.website) a {
+  color: inherit;
+}
+
+.website :focus-visible {
+  outline: 2px solid var(--w-accent);
+  outline-offset: 3px;
+}
+
+/* Text that fades from lime through white to lavender, for a few key words in big headlines. */
+.website .w-gradient-text {
+  background: var(--w-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.website .w-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.website .w-skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  background: var(--w-accent);
+  color: var(--w-accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.website .w-skip-link:focus {
+  top: 1rem;
+}
+
+/* A soft fade when a page appears, so moving between pages never flashes. */
+@keyframes w-page-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.website main {
+  animation: w-page-in 320ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .website main {
+    animation: none;
+  }
+}

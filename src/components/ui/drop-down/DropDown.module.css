@@ -1,0 +1,201 @@
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.3125rem;
+}
+
+.nativeSelect {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.requiredError {
+  margin: 0;
+  color: var(--of-danger);
+}
+
+.requiredError > p {
+  margin: 0;
+  color: inherit;
+}
+
+.label {
+  align-self: flex-start;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.control {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.trigger {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  height: 2.5rem;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 2rem 0 0.75rem;
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius);
+  background-color: var(--of-surface);
+  color: var(--of-text-2);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 180ms var(--of-ease),
+    box-shadow 180ms var(--of-ease);
+}
+
+.trigger:hover:not(:disabled) {
+  border-color: var(--of-border-strong);
+}
+
+.trigger:focus-visible,
+.trigger[aria-expanded="true"] {
+  outline: none;
+  border-color: var(--of-blue);
+  box-shadow: var(--of-focus);
+}
+
+.trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.selectedLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optionIcon,
+.arrowIcon {
+  pointer-events: none;
+  filter: var(--of-icon-muted-filter);
+}
+
+.optionIcon {
+  position: static;
+  flex: 0 0 auto;
+  width: auto;
+  height: 1.25rem;
+  transform: none;
+  object-fit: contain;
+}
+
+.arrowIcon {
+  position: absolute;
+  top: 50%;
+  right: 0.625rem;
+  width: 0.5625rem;
+  height: 0.375rem;
+  transform: translateY(-50%);
+  background-image: url("/icons/dropdownarrow.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  transition: transform 160ms ease;
+}
+
+.arrowOpen {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  display: grid;
+  width: 100%;
+  max-height: 15rem;
+  gap: 0.125rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.25rem;
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius);
+  background: var(--of-surface);
+  box-shadow: var(--of-shadow);
+  list-style: none;
+  animation: menu-in 160ms var(--of-ease);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.option {
+  display: flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 6px;
+  color: var(--of-text-2);
+  cursor: pointer;
+}
+
+.optionActive,
+.option:hover {
+  background: var(--of-hover);
+  color: var(--of-text);
+}
+
+.option[aria-selected="true"] {
+  background: var(--of-selected);
+  color: var(--of-selected-text);
+}
+
+.optionLabel {
+  overflow: hidden;
+  flex: 1;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.checkmark {
+  width: 0.5rem;
+  height: 0.3rem;
+  margin: 0 0.125rem 0.125rem 0;
+  transform: rotate(-45deg);
+  border-bottom: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrowIcon,
+  .trigger {
+    transition: none;
+  }
+
+  .menu {
+    animation: none;
+  }
+}

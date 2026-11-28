@@ -1,0 +1,107 @@
+.tabs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tab,
+.activeTab {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+  color: var(--of-text-2);
+  cursor: pointer;
+  transition: color 160ms var(--of-ease);
+}
+
+.tab:hover {
+  color: var(--of-text);
+}
+
+.activeTab {
+  color: var(--of-text);
+}
+
+.activeTab::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--of-blue);
+  content: "";
+}
+
+.tab:focus-visible,
+.activeTab:focus-visible {
+  outline: 2px solid var(--of-blue);
+  outline-offset: 3px;
+}
+
+/* Once the sliding indicator is measured it replaces the per-tab underline. */
+.measured .activeTab::after {
+  display: none;
+}
+
+.indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--of-blue);
+  pointer-events: none;
+}
+
+.animated {
+  transition:
+    transform 260ms var(--of-ease),
+    width 260ms var(--of-ease);
+}
+
+/* Segmented: equal-width tabs in a bordered box, with a pill sliding behind the active one. */
+.segmented {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0;
+  padding: 3px;
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius);
+  background: var(--of-sunken);
+}
+
+.segmented .tab,
+.segmented .activeTab {
+  min-height: 2rem;
+  justify-content: center;
+  padding: 0 0.5rem;
+  border-radius: 7px;
+}
+
+.segmented .activeTab::after {
+  display: none;
+}
+
+.segmented .indicator {
+  height: auto;
+  border-radius: 7px;
+  background: var(--of-surface);
+  box-shadow: 0 1px 3px rgb(16 16 16 / 12%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .activeTab,
+  .animated {
+    transition: none;
+  }
+}

@@ -1,0 +1,68 @@
+.searchBar {
+  box-sizing: border-box;
+  display: flex;
+  height: 40px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 15px 0 10px;
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius);
+  background-color: var(--of-surface);
+  transition:
+    border-color 180ms var(--of-ease),
+    box-shadow 180ms var(--of-ease);
+}
+
+.searchBar:hover {
+  border-color: var(--of-border-strong);
+}
+
+.icon {
+  display: block;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  transition: color 180ms ease, font-size 180ms ease;
+}
+
+.input:placeholder-shown {
+  color: var(--of-text-3);
+  font-size: 0.75rem;
+}
+
+.input:not(:placeholder-shown) {
+  color: var(--of-text);
+  font-size: 0.875rem;
+}
+
+.input::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+.input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.searchBar:focus-within {
+  border-color: var(--of-blue);
+  box-shadow: var(--of-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input,
+  .searchBar {
+    transition: none;
+  }
+}

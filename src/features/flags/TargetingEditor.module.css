@@ -1,0 +1,229 @@
+.targetingContent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.environmentData {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  /* 30px total gap below the environment cards: 20px grid gap + 10px */
+  margin-top: 0.625rem;
+}
+
+.configurationTitle {
+  margin: 0;
+}
+
+.configurationCard {
+  box-sizing: border-box;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 48px 70px 48px auto auto;
+  justify-items: center;
+  justify-self: end;
+  gap: 0;
+  padding: 1.5625rem 1.25rem;
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius);
+  background: var(--of-surface);
+  box-shadow: var(--of-shadow);
+}
+
+.trafficHeading,
+.trafficDescription {
+  max-width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+.trafficConnector {
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: var(--of-border);
+}
+
+.trafficRuleCard {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  max-width: 1430px;
+  height: 70px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius);
+  background: var(--of-surface);
+}
+
+.releaseButton {
+  flex: 0 0 auto;
+  margin-right: 10px;
+}
+
+.ruleContent {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 0 0 1.25rem;
+}
+
+.viewRulesButton {
+  margin: 10px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.viewRulesButton:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--of-blue);
+  outline-offset: 2px;
+}
+
+.servingDiamond {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  transform: rotate(45deg);
+}
+
+.releaseContent {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.configurationNote {
+  margin: 0;
+}
+
+.reviewSaveButton {
+  justify-self: end;
+}
+
+.environments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.rulesSection {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius);
+  background: var(--of-surface);
+}
+
+.rulesSection h3,
+.rulesSection p {
+  margin: 0;
+}
+
+.ruleList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.ruleRow {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 1.6fr 0.8fr auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.ruleActions {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.iconButton {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius);
+  background: var(--of-surface);
+  color: var(--of-text-2);
+  cursor: pointer;
+}
+
+.iconButton:hover:not(:disabled) {
+  background: var(--of-sunken);
+}
+
+.iconButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.rulesFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.changeList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 1rem;
+  list-style: none;
+}
+
+.changeGroup {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.changeGroup h3,
+.changeGroup ul,
+.changeGroup li {
+  margin: 0;
+}
+
+.changeGroup ul {
+  padding-left: 1.25rem;
+}
+
+/* "to [ 40 ] % of traffic" stays on one line; the rest of the sentence may wrap around it. */
+.rolloutGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  white-space: nowrap;
+}
+
+/* The number box is a plain Primary Input; only the browser's tiny up/down arrows are removed. */
+.percentInput {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.percentInput::-webkit-inner-spin-button,
+.percentInput::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+@media (max-width: 900px) {
+  .ruleRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

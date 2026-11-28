@@ -1,0 +1,12 @@
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--of-page);
+}
+
+.content {
+  min-width: 0;
+  flex: 1;
+  padding: 2rem 2.5rem;
+}

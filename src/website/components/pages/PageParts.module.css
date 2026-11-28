@@ -1,0 +1,262 @@
+.hero {
+  padding: clamp(2rem, 5vw, 4.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+}
+
+.heroSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
+}
+
+.heroText {
+  max-width: 52rem;
+}
+
+.heroVisual {
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.blockHead {
+  margin-bottom: 2.5rem;
+}
+
+.narrow {
+  max-width: 52rem;
+}
+
+.cards {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--min, 17rem), 100%), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards > li {
+  display: flex;
+}
+
+.cards > li > * {
+  width: 100%;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid var(--w-border-subtle);
+  border-radius: 18px;
+  background: var(--w-bg-alt);
+  color: var(--w-text);
+  text-decoration: none;
+  transition:
+    transform 260ms var(--w-ease),
+    border-color 260ms var(--w-ease),
+    background-color 260ms var(--w-ease);
+}
+
+@media (hover: hover) {
+  .cardLink:hover {
+    transform: translateY(-4px);
+    border-color: var(--w-accent);
+    background: var(--w-surface);
+  }
+}
+
+.meta {
+  color: var(--w-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cardTitle {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.cardText {
+  margin: 0;
+  color: var(--w-text-2);
+  line-height: 1.6;
+}
+
+.cardArrow {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  color: var(--w-accent);
+  transition: transform 260ms var(--w-ease);
+}
+
+@media (hover: hover) {
+  .cardLink:hover .cardArrow {
+    transform: translateX(6px);
+  }
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  counter-reset: none;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border-top: 2px solid var(--w-accent);
+  border-radius: 0 0 18px 18px;
+  background: var(--w-bg-alt);
+}
+
+.stepNumber {
+  color: var(--w-accent);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.checks {
+  display: grid;
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checks li {
+  position: relative;
+  padding-left: 2rem;
+  color: var(--w-text-2);
+  line-height: 1.55;
+}
+
+.checks li::before {
+  position: absolute;
+  top: 0.35em;
+  left: 0;
+  width: 1rem;
+  height: 0.55rem;
+  border-bottom: 2px solid var(--w-accent);
+  border-left: 2px solid var(--w-accent);
+  content: "";
+  transform: rotate(-45deg);
+}
+
+.band {
+  padding: clamp(2rem, 6vw, 4.5rem);
+  border-radius: 28px;
+  background: linear-gradient(135deg, #b9f45a, #eaf9a0);
+  color: #151515;
+  text-align: center;
+}
+
+.bandTitle {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.bandText {
+  max-width: 34rem;
+  margin: 1rem auto 0;
+  color: #3c4a22;
+  font-size: 1.125rem;
+}
+
+.band .actions {
+  justify-content: center;
+}
+
+/* The band is lime, so its buttons are dark: a filled one and an outlined one. */
+.band .bandPrimary {
+  background: #151515;
+  color: #d4ff2e;
+}
+
+@media (hover: hover) {
+  .band .bandPrimary:hover {
+    background: #2a2a2a;
+  }
+}
+
+.band .bandSecondary {
+  border-color: #151515;
+  background: transparent;
+  color: #151515;
+}
+
+@media (hover: hover) {
+  .band .bandSecondary:hover {
+    background: rgb(21 21 21 / 10%);
+  }
+}
+
+.prose {
+  display: grid;
+  max-width: 46rem;
+  gap: 2.5rem;
+}
+
+.prose h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.prose p {
+  margin: 0 0 1rem;
+  color: var(--w-text-2);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.notice {
+  display: inline-block;
+  margin: 0 0 1.5rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px dashed var(--w-border);
+  border-radius: 10px;
+  color: var(--w-text-3);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 900px) {
+  .heroSplit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cardArrow {
+    transition: none;
+  }
+}

@@ -1,0 +1,69 @@
+.toggle {
+  box-sizing: border-box;
+  position: relative;
+  width: 55px;
+  height: 26px;
+  flex: 0 0 55px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 200ms var(--of-ease);
+}
+
+/* Lime when on, like the switch on the website. */
+.on {
+  background: var(--of-lime);
+}
+
+.off {
+  background: var(--of-border-strong);
+}
+
+.state {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  line-height: 1;
+}
+
+.on .state {
+  left: 9px;
+}
+
+.on .state span {
+  color: var(--of-ink);
+}
+
+.off .state {
+  right: 9px;
+}
+
+.knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgb(16 16 16 / 25%);
+  /* A small overshoot so the knob lands with a little spring. */
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.on .knob {
+  transform: translateX(29px);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--of-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle,
+  .knob {
+    transition: none;
+  }
+}

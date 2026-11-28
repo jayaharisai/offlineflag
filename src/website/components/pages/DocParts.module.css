@@ -1,0 +1,246 @@
+.code {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--w-border-subtle);
+  border-radius: 14px;
+  background: #101010;
+}
+
+.codeHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem 0.5rem 1rem;
+  border-bottom: 1px solid var(--w-border-subtle);
+  color: var(--w-text-3);
+  font-size: 0.8125rem;
+}
+
+.copy {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--w-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--w-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: background-color 200ms var(--w-ease);
+}
+
+@media (hover: hover) {
+  .copy:hover {
+    background: var(--w-surface);
+  }
+}
+
+.pre {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  color: #e8e8e8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.tocNav {
+  position: sticky;
+  top: 6rem;
+  max-height: calc(100vh - 8rem);
+  overflow-y: auto;
+}
+
+.toc {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc a {
+  display: block;
+  padding: 0.375rem 0.75rem;
+  border-radius: 8px;
+  color: var(--w-text-2);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.tocActive {
+  background: var(--w-surface);
+  color: var(--w-text);
+  box-shadow: inset 2px 0 0 var(--w-accent);
+}
+
+@media (hover: hover) {
+  .toc a:hover {
+    background: var(--w-surface);
+    color: var(--w-text);
+  }
+}
+
+.content {
+  display: grid;
+  min-width: 0;
+  gap: 3.5rem;
+}
+
+.section {
+  display: grid;
+  gap: 1rem;
+  scroll-margin-top: 6rem;
+}
+
+.section h2,
+.section h3,
+.section p {
+  margin: 0;
+}
+
+.section h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.03em;
+}
+
+.section p,
+.list li {
+  color: var(--w-text-2);
+  line-height: 1.65;
+}
+
+.endpoint {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--w-border-subtle);
+  border-radius: 20px;
+  background: var(--w-bg-alt);
+  scroll-margin-top: 6rem;
+}
+
+.endpoint h3,
+.endpoint p {
+  margin: 0;
+}
+
+.endpoint h3 {
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+}
+
+.endpoint p {
+  color: var(--w-text-2);
+  line-height: 1.65;
+}
+
+.signature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.method {
+  padding: 0.1875rem 0.625rem;
+  border-radius: 6px;
+  background: var(--w-accent);
+  color: var(--w-accent-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.scope {
+  padding: 0.1875rem 0.625rem;
+  border: 1px solid var(--w-border);
+  border-radius: 999px;
+  color: var(--w-text-2);
+  font-size: 0.8125rem;
+}
+
+.inline {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  color: var(--w-text);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--w-border-subtle);
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.9375rem;
+  color: var(--w-text-2);
+}
+
+.table th {
+  color: var(--w-text);
+  font-weight: 600;
+}
+
+.table code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  color: var(--w-text);
+}
+
+.note {
+  font-size: 0.875rem;
+  color: var(--w-text-3);
+}
+
+.list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .tocNav {
+    position: sticky;
+    top: 4.5rem;
+    z-index: 5;
+    max-height: none;
+    padding-block: 0.5rem;
+    background: var(--w-bg);
+  }
+
+  .toc {
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    overflow-x: auto;
+  }
+}

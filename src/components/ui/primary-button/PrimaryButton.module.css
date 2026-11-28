@@ -1,0 +1,46 @@
+/* The main action: lime with dark text, like the website's primary buttons. */
+.button {
+  box-sizing: border-box;
+  display: inline-flex;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.125rem;
+  border: 0;
+  border-radius: var(--of-radius);
+  background-color: var(--of-lime);
+  color: var(--of-ink);
+  cursor: pointer;
+  font-family: inherit;
+  transition:
+    background-color 200ms var(--of-ease),
+    transform 120ms var(--of-ease);
+}
+
+.button:hover:not(:disabled) {
+  background-color: var(--of-lime-hover);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--of-focus);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:active:not(:disabled) {
+    transform: none;
+  }
+}

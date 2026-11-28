@@ -1,0 +1,31 @@
+.form {
+  display: grid;
+  gap: 20px;
+}
+
+.cancel:focus-visible {
+  outline: 2px solid var(--of-blue);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.cancel {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--of-text);
+  cursor: pointer;
+}
+
+.permission {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}

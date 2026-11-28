@@ -1,49 +1,235 @@
+* {
+  box-sizing: border-box;
+}
+
+/*
+ * Platform colours, shapes and motion, shared with the marketing website's brand (lime and the logo
+ * blues). The dashboard is a dark shell (sidebar) around a light work area. Use these instead of
+ * hard-coded values.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand */
+  --of-lime: #d4ff2e;
+  --of-lime-hover: #e3ff72;
+  --of-lime-soft: #f4ffd6;
+  --of-lime-strong: #8fb300;
+  --of-blue: #2878f5;
+  --of-blue-soft: #eef4ff;
+  --of-ink: #0c0c0c;
+
+  /* Light work area */
+  --of-page: #fafafa;
+  --of-surface: #ffffff;
+  --of-sunken: #f3f3f1;
+  --of-border: #e6e6e3;
+  --of-border-strong: #cfcfca;
+  --of-text: #111111;
+  --of-text-2: #555555;
+  --of-text-3: #767674;
+
+  /* Hover and selection in lists and menus; icons drawn as black SVG files are tinted with a filter. */
+  --of-hover: var(--of-sunken);
+  --of-selected: var(--of-lime-soft);
+  --of-selected-text: var(--of-text);
+  --of-icon-filter: none;
+  --of-icon-muted-filter: brightness(0) saturate(100%) invert(39%) sepia(4%) saturate(80%) hue-rotate(23deg) brightness(94%) contrast(88%);
+
+  /* Status */
+  --of-success: #12b76a;
+  --of-warning: #f79009;
+  --of-danger: #d92d20;
+
+  /* Shape and motion */
+  --of-radius: 10px;
+  --of-radius-lg: 14px;
+  --of-radius-xl: 20px;
+  --of-shadow: 0 1px 2px rgb(16 16 16 / 5%), 0 10px 30px -18px rgb(16 16 16 / 25%);
+  --of-shadow-lg: 0 30px 80px -30px rgb(16 16 16 / 40%);
+  --of-focus: 0 0 0 3px rgb(40 120 245 / 22%);
+  --of-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Native checkboxes and radios in the brand ink. */
+  accent-color: var(--of-ink);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
+/*
+ * The dark shell: anything inside (sidebar, its dropdowns, menu and user card) uses the same tokens
+ * with dark values, so shared components need no dark variants of their own.
+ */
+.of-dark {
+  --of-page: #0c0c0c;
+  --of-surface: #191919;
+  --of-sunken: #232323;
+  --of-border: rgb(255 255 255 / 10%);
+  --of-border-strong: rgb(255 255 255 / 22%);
+  --of-text: #ffffff;
+  --of-text-2: #b5b5b5;
+  --of-text-3: #9a9a9a;
+  --of-hover: #222222;
+  --of-selected: rgb(212 255 46 / 12%);
+  --of-selected-text: var(--of-lime);
+  --of-icon-filter: brightness(0) invert(1);
+  --of-icon-muted-filter: brightness(0) invert(1) opacity(0.65);
+  --of-focus: 0 0 0 3px rgb(212 255 46 / 40%);
+  color-scheme: dark;
 }
 
 html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
   min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  font-family: "DM Sans Variable", sans-serif;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+html {
+  font-size: clamp(1rem, 0.833333vw, 2rem);
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+::view-transition-old(.dashboard-forward) {
+  animation: dashboard-forward-exit 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(.dashboard-forward) {
+  animation: dashboard-forward-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-old(.dashboard-back) {
+  animation: dashboard-back-exit 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(.dashboard-back) {
+  animation: dashboard-back-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-old(.flag-detail-forward) {
+  animation: flag-detail-forward-exit 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(.flag-detail-forward) {
+  animation: flag-detail-forward-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-old(.flag-detail-back) {
+  animation: flag-detail-back-exit 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(.flag-detail-back) {
+  animation: flag-detail-back-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-old(.auth-forward) {
+  animation: auth-forward-exit 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(.auth-forward) {
+  animation: auth-forward-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-old(.auth-back) {
+  animation: auth-back-exit 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(.auth-back) {
+  animation: auth-back-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dashboard-forward-exit {
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes dashboard-forward-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes dashboard-back-exit {
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes dashboard-back-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes flag-detail-forward-exit {
+  to {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@keyframes flag-detail-forward-enter {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes flag-detail-back-exit {
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes flag-detail-back-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@keyframes auth-forward-exit {
+  to {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@keyframes auth-forward-enter {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes auth-back-exit {
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes auth-back-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.dashboard-forward),
+  ::view-transition-new(.dashboard-forward),
+  ::view-transition-old(.dashboard-back),
+  ::view-transition-new(.dashboard-back),
+  ::view-transition-old(.flag-detail-forward),
+  ::view-transition-new(.flag-detail-forward),
+  ::view-transition-old(.flag-detail-back),
+  ::view-transition-new(.flag-detail-back),
+  ::view-transition-old(.auth-forward),
+  ::view-transition-new(.auth-forward),
+  ::view-transition-old(.auth-back),
+  ::view-transition-new(.auth-back) {
+    animation-duration: 1ms;
   }
 }

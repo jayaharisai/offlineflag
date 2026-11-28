@@ -1,0 +1,28 @@
+.forward {
+  animation: slideForward 260ms ease both;
+}
+
+.back {
+  animation: slideBack 260ms ease both;
+}
+
+@keyframes slideForward {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@keyframes slideBack {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forward,
+  .back {
+    animation: none;
+  }
+}

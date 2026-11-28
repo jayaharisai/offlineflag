@@ -1,0 +1,77 @@
+/* One slim row: avatar, name and role, then the Settings and Help icons. */
+.card {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem;
+  border: 1px solid var(--of-border);
+  border-radius: var(--of-radius-lg);
+  background: var(--of-surface);
+}
+
+.details {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 1px;
+}
+
+.name,
+.role {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  font-weight: 500;
+}
+
+.role {
+  color: var(--of-text-3);
+}
+
+.settingsActions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+}
+
+.settingsButton {
+  display: grid;
+  width: 1.875rem;
+  height: 1.875rem;
+  place-items: center;
+  border-radius: 8px;
+  opacity: 0.7;
+  transition:
+    background-color 160ms var(--of-ease),
+    opacity 160ms var(--of-ease);
+}
+
+.settingsButton:hover {
+  background: var(--of-hover);
+  opacity: 1;
+}
+
+.settingsButton:focus-visible {
+  outline: 2px solid var(--of-blue);
+  outline-offset: 1px;
+  opacity: 1;
+}
+
+.settingsIcon {
+  width: 1.125rem;
+  height: 1.125rem;
+  filter: var(--of-icon-filter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settingsButton {
+    transition: none;
+  }
+}

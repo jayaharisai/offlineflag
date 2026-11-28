@@ -1,0 +1,18 @@
+.panel {
+  display: grid;
+  max-width: 32rem;
+  justify-items: start;
+  gap: 0.75rem;
+  margin: 12vh auto 0;
+  padding: 0 1rem;
+}
+
+.text {
+  margin: 0 0 0.5rem;
+}
+
+.link {
+  color: var(--of-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

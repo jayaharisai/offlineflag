@@ -1,0 +1,51 @@
+.banner {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 60;
+  display: flex;
+  max-width: 44rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-inline: auto;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--w-border);
+  border-radius: 12px;
+  background: rgb(25 25 25 / 96%);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 55%);
+  animation: rise 360ms var(--w-ease) both;
+}
+
+.text {
+  flex: 1 1 18rem;
+  margin: 0;
+  color: var(--w-text-2);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.text a {
+  color: var(--w-accent);
+}
+
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    animation: none;
+  }
+}

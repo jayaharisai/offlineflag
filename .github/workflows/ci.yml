@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: offlineflag
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: offlineflag
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U offlineflag" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_USER: offlineflag
+      POSTGRES_PASSWORD: ci-only-password
+      POSTGRES_DB: offlineflag
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm build
+      - run: npx tsc --noEmit
+      # Applies every migration to an empty database, which proves the SQL files work from scratch.
+      - run: pnpm migrate
+      - run: pnpm build-storybook
+      # Fails the build when a dependency has a known vulnerability.
+      - run: pnpm audit --prod --audit-level=moderate

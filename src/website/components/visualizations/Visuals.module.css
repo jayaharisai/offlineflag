@@ -1,0 +1,185 @@
+/* ---- the window frame ---- */
+.mockup {
+  overflow: hidden;
+  border: 1px solid var(--w-border-subtle);
+  border-radius: 14px;
+  background: var(--w-bg-alt);
+  box-shadow: 0 40px 120px rgb(0 0 0 / 55%);
+  text-align: left;
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--w-border-subtle);
+  background: var(--w-surface);
+}
+
+.dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--w-surface-raised);
+}
+
+.chromeTitle {
+  margin-left: 0.5rem;
+  color: var(--w-text-3);
+  font-size: 0.8125rem;
+}
+
+/* ---- chart ---- */
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chartGrid {
+  stroke: var(--w-border-subtle);
+  stroke-width: 1;
+}
+
+.chartLine {
+  fill: none;
+  stroke: var(--w-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.chartDrawn .chartLine {
+  animation: draw 1600ms var(--w-ease) forwards;
+}
+
+.chartArea {
+  fill: url(#chart-fade);
+  opacity: 0;
+}
+
+.chartDrawn .chartArea {
+  animation: fade-in 900ms ease-out 700ms forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---- tabs ---- */
+.tabs {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.tabList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tab {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--w-border-subtle);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--w-text-2);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 180ms var(--w-ease),
+    color 180ms var(--w-ease),
+    border-color 180ms var(--w-ease);
+}
+
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--w-text);
+  }
+}
+
+.tabActive {
+  border-color: var(--w-accent);
+  background: rgb(212 255 46 / 10%);
+  color: var(--w-text);
+}
+
+.panel {
+  animation: panel-in 320ms var(--w-ease) both;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ---- metric ---- */
+.metric {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--w-border-subtle);
+}
+
+.metricValue {
+  font-size: clamp(2.75rem, 6vw, 4.75rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.metricLabel {
+  color: var(--w-text);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.metricNote {
+  color: var(--w-text-3);
+  font-size: 0.8125rem;
+}
+
+.badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.125rem 0.5rem;
+  border: 1px dashed var(--w-border);
+  border-radius: 4px;
+  color: var(--w-text-3);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chartLine {
+    stroke-dashoffset: 0;
+  }
+
+  .chartArea {
+    opacity: 1;
+  }
+
+  .chartDrawn .chartLine,
+  .chartDrawn .chartArea,
+  .panel {
+    animation: none;
+  }
+}

@@ -1,0 +1,115 @@
+.base {
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+}
+
+.title {
+  color: var(--of-text);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+.hugeText {
+  font-size: 4.375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 4.125rem;
+}
+
+.heading1 {
+  color: var(--of-text);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.logoText {
+  color: var(--of-text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.italic {
+  color: #ffffff;
+  font-size: 2.8125rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.label {
+  color: var(--of-text-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.dropdownText {
+  color: var(--of-text-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.buttonText {
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.linkText {
+  color: var(--of-blue);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.placeholder {
+  color: var(--of-text-2);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.placeholder::placeholder {
+  color: var(--of-text-2);
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 1;
+}
+
+.text {
+  color: var(--of-text);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.description {
+  color: var(--of-text-2);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.description2 {
+  color: var(--of-text-2);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.description3 {
+  color: var(--of-text);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.6;
+  text-decoration-color: var(--of-text);
+  text-decoration: underline;
+}

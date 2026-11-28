@@ -1,0 +1,132 @@
+.container {
+  width: 100%;
+  max-width: var(--w-container);
+  margin-inline: auto;
+  padding-inline: var(--w-pad);
+}
+
+.narrow {
+  max-width: 60rem;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--w-section);
+}
+
+.alt {
+  background: var(--w-bg-alt);
+}
+
+/* A light band between dark ones. It redefines the text colours so everything inside reads on white. */
+.light {
+  --w-text: #111111;
+  --w-text-2: #444444;
+  --w-text-3: #6b6b6b;
+  --w-border-subtle: rgb(0 0 0 / 14%);
+  --w-border: rgb(0 0 0 / 22%);
+  background: #fafafa;
+  color: #111111;
+}
+
+.bordered {
+  border-top: 1px solid var(--w-border-subtle);
+}
+
+.compact {
+  padding-block: calc(var(--w-section) * 0.6);
+}
+
+.hero {
+  padding-block: calc(var(--w-section) * 1.2) var(--w-section);
+}
+
+.grid {
+  display: grid;
+  gap: var(--gap, 1.5rem);
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+}
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(min(var(--columns, 3), 2), minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.split {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: var(--split, 1fr 1fr);
+}
+
+.reverse > :first-child {
+  order: 2;
+}
+
+@media (max-width: 1023px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reverse > :first-child {
+    order: 0;
+  }
+}
+
+.cardGrid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 17rem)), 1fr));
+}
+
+.marquee {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marqueeTrack {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 100%;
+  align-items: center;
+  justify-content: space-around;
+  gap: 4rem;
+  padding-right: 4rem;
+  animation: marquee var(--duration, 40s) linear infinite;
+}
+
+@media (hover: hover) {
+  .marquee:hover .marqueeTrack {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    flex-wrap: wrap;
+    mask-image: none;
+  }
+
+  .marqueeTrack {
+    flex-wrap: wrap;
+    animation: none;
+  }
+
+  .marqueeTrack[aria-hidden="true"] {
+    display: none;
+  }
+}

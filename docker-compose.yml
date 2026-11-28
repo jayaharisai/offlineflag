@@ -1,0 +1,73 @@
+# Local development databases. Start with: docker compose up -d --build
+# Values come from `.env` (copy `.env.example`); nothing secret lives in this file.
+# Ports are bound to 127.0.0.1 so they are only reachable from this machine.
+services:
+  postgres:
+    build: ./services/postgres
+    container_name: offlineflag-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    build: ./services/redis
+    container_name: offlineflag-redis
+    restart: unless-stopped
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\""]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # The app itself, for running the production image locally or on a single host:
+  #   docker compose --profile app up -d --build
+  # `migrate` applies the SQL files in /migrations first, then `app` starts.
+  migrate:
+    profiles: ["app"]
+    build: .
+    command: ["node", "scripts/migrate.mjs"]
+    environment:
+      POSTGRES_HOST: postgres
+    env_file: [.env]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  app:
+    profiles: ["app"]
+    build: .
+    restart: unless-stopped
+    # .env.local holds the admin sign-in settings (see .env.example).
+    env_file: [.env, .env.local]
+    environment:
+      POSTGRES_HOST: postgres
+      REDIS_HOST: redis
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  redis-data:

@@ -1,0 +1,4 @@
+/* Same as PrimaryButton; kept as its own component so callers can be restyled separately later. */
+.button.button {
+  border-radius: var(--of-radius);
+}
